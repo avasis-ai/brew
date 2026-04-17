@@ -7,6 +7,12 @@ require "requirement"
 class CaskDependent
   # Defines a dependency on another cask
   class Requirement < ::Requirement
+    # Sorbet type members are mutable by design and cannot be frozen.
+    # rubocop:disable Style/MutableConstant
+    CacheKey = type_template { { fixed: String } }
+    CacheValue = type_template { { fixed: T.untyped } }
+    # rubocop:enable Style/MutableConstant
+
     satisfy(build_env: false) do
       cask_token = cask
       raise "unexpected nil cask" unless cask_token

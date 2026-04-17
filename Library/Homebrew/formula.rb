@@ -84,10 +84,17 @@ class Formula
   include OnSystem::MacOSAndLinux
   include Homebrew::Livecheck::Constants
   extend Forwardable
+  extend T::Generic
   extend Cachable
   extend APIHashable
   extend T::Helpers
   extend Utils::Output::Mixin
+
+  # Sorbet type members are mutable by design and cannot be frozen.
+  # rubocop:disable Style/MutableConstant
+  CacheKey = type_template { { fixed: Symbol } }
+  CacheValue = type_template { { fixed: T.untyped } }
+  # rubocop:enable Style/MutableConstant
 
   abstract!
 

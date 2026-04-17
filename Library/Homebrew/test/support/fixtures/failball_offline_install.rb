@@ -2,6 +2,12 @@
 # frozen_string_literal: true
 
 class FailballOfflineInstall < Formula
+  # Sorbet type members are mutable by design and cannot be frozen.
+  # rubocop:disable Style/MutableConstant
+  CacheKey = type_template { { fixed: Symbol } }
+  CacheValue = type_template { { fixed: T.untyped } }
+  # rubocop:enable Style/MutableConstant
+
   def initialize(name = "failball_offline_install", path = Pathname.new(__FILE__).expand_path, spec = :stable,
                  alias_path: nil, tap: nil, force_bottle: false)
     super

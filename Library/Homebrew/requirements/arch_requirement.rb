@@ -5,6 +5,12 @@ require "requirement"
 
 # A requirement on a specific architecture.
 class ArchRequirement < Requirement
+  # Sorbet type members are mutable by design and cannot be frozen.
+  # rubocop:disable Style/MutableConstant
+  CacheKey = type_template { { fixed: String } }
+  CacheValue = type_template { { fixed: T.untyped } }
+  # rubocop:enable Style/MutableConstant
+
   fatal true
 
   @arch = T.let(nil, T.nilable(Symbol))

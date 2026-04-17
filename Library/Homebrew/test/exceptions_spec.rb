@@ -105,9 +105,21 @@ RSpec.describe "Exception" do
       Module.new do
         # These are defined within an anonymous module to avoid polluting the global namespace.
         # rubocop:disable RSpec/LeakyConstantDeclaration,Lint/ConstantDefinitionInBlock
-        class Bar < Requirement; end
+        class Bar < Requirement
+          # Sorbet type members are mutable by design and cannot be frozen.
+          # rubocop:disable Style/MutableConstant
+          CacheKey = type_template { { fixed: String } }
+          CacheValue = type_template { { fixed: T.untyped } }
+          # rubocop:enable Style/MutableConstant
+        end
 
-        class Baz < Formula; end
+        class Baz < Formula
+          # Sorbet type members are mutable by design and cannot be frozen.
+          # rubocop:disable Style/MutableConstant
+          CacheKey = type_template { { fixed: Symbol } }
+          CacheValue = type_template { { fixed: T.untyped } }
+          # rubocop:enable Style/MutableConstant
+        end
         # rubocop:enable RSpec/LeakyConstantDeclaration,Lint/ConstantDefinitionInBlock
       end
     end

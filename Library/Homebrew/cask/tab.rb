@@ -5,6 +5,12 @@ require "tab"
 
 module Cask
   class Tab < ::AbstractTab
+    # Sorbet type members are mutable by design and cannot be frozen.
+    # rubocop:disable Style/MutableConstant
+    CacheKey = type_template { { fixed: T.any(Pathname, String) } }
+    CacheValue = type_template { { fixed: T.untyped } }
+    # rubocop:enable Style/MutableConstant
+
     sig { returns(T.nilable(T::Boolean)) }
     attr_accessor :uninstall_flight_blocks
 

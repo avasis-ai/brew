@@ -5,6 +5,12 @@ require "requirement"
 
 # A requirement on Xcode.
 class XcodeRequirement < Requirement
+  # Sorbet type members are mutable by design and cannot be frozen.
+  # rubocop:disable Style/MutableConstant
+  CacheKey = type_template { { fixed: String } }
+  CacheValue = type_template { { fixed: T.untyped } }
+  # rubocop:enable Style/MutableConstant
+
   fatal true
 
   sig { returns(T.nilable(String)) }
